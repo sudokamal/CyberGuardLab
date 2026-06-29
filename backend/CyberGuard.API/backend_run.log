@@ -1,0 +1,715 @@
+Using launch settings from /home/kali/CyberGuardLab/backend/CyberGuard.API/Properties/launchSettings.json...
+Building...
+info: CyberGuard.API.Services.ScanSchedulerService[0]
+      Scan Scheduler Service starting.
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5023
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/kali/CyberGuardLab/backend/CyberGuard.API
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (74ms) [Parameters=[@now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AdditionalConfig", s."AssetId", s."CreatedAt", s."IntervalMinutes", s."IsActive", s."LastRunTime", s."ScanType", s."ScheduleType", s."ScheduledTime"
+      FROM "ScanSchedules" AS s
+      WHERE s."IsActive" AND s."ScheduledTime" <= @now
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (16ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (9ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AdditionalConfig", s."AssetId", s."CreatedAt", s."IntervalMinutes", s."IsActive", s."LastRunTime", s."ScanType", s."ScheduleType", s."ScheduledTime"
+      FROM "ScanSchedules" AS s
+      WHERE s."IsActive" AND s."ScheduledTime" <= @now
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (15ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AdditionalConfig", s."AssetId", s."CreatedAt", s."IntervalMinutes", s."IsActive", s."LastRunTime", s."ScanType", s."ScheduleType", s."ScheduledTime"
+      FROM "ScanSchedules" AS s
+      WHERE s."IsActive" AND s."ScheduledTime" <= @now
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (24ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (7ms) [Parameters=[@now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AdditionalConfig", s."AssetId", s."CreatedAt", s."IntervalMinutes", s."IsActive", s."LastRunTime", s."ScanType", s."ScheduleType", s."ScheduledTime"
+      FROM "ScanSchedules" AS s
+      WHERE s."IsActive" AND s."ScheduledTime" <= @now
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM "Assets" AS a
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."StartedAt", s."Status", s."TriggeredByEmail"
+      FROM "Scans" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+      FROM "ScanJobs" AS s
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (11ms) [Parameters=[@ToLower='?'], CommandType='Text', CommandTimeout='30']
+      SELECT count(*)::int
+      FROM "ScanResults" AS s
+      WHERE lower(s."Severity") = @ToLower
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT v."Id", v."Description", v."Port", v."Protocol", v."Remediation", v."ScanId", v."Severity", v."Title"
+      FROM "Vulnerabilities" AS v
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s0."Id", s0."AssetId", s0."CompletedAt", s0."CreatedAt", s0."ResultsSummary", s0."ScanType", s0."Status", a."Id", a."CreatedAt", a."Label", a."TargetHost"
+      FROM (
+          SELECT s."Id", s."AssetId", s."CompletedAt", s."CreatedAt", s."ResultsSummary", s."ScanType", s."Status"
+          FROM "ScanJobs" AS s
+          ORDER BY s."CreatedAt" DESC
+          LIMIT @p
+      ) AS s0
+      INNER JOIN "Assets" AS a ON s0."AssetId" = a."Id"
+      ORDER BY s0."CreatedAt" DESC
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[@now='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      SELECT s."Id", s."AdditionalConfig", s."AssetId", s."CreatedAt", s."IntervalMinutes", s."IsActive", s."LastRunTime", s."ScanType", s."ScheduleType", s."ScheduledTime"
+      FROM "ScanSchedules" AS s
+      WHERE s."IsActive" AND s."ScheduledTime" <= @now

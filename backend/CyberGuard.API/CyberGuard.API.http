@@ -1,0 +1,96 @@
+@Host = http://localhost:5023
+@Email = admin@cyberguard.local
+@Password = CyberGuardSecurePass123!
+@Token = 
+
+### 1. Register User
+POST {{Host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Administrator",
+  "email": "{{Email}}",
+  "password": "{{Password}}"
+}
+
+### 2. Login User (Returns JWT token)
+# After running this, copy the token and set the @Token variable above or run requests directly
+POST {{Host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{Email}}",
+  "password": "{{Password}}"
+}
+
+### 3. Create a New Asset
+# Use the token returned from Login
+POST {{Host}}/api/asset
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "targetHost": "127.0.0.1",
+  "label": "Localhost loopback"
+}
+
+### 4. Get All Assets
+GET {{Host}}/api/asset
+Authorization: Bearer {{Token}}
+
+### 5. Get Asset By ID (Replace 1 with your actual asset ID)
+GET {{Host}}/api/asset/1
+Authorization: Bearer {{Token}}
+
+### 6. Trigger Vulnerability Scan on Asset
+POST {{Host}}/api/scan/trigger
+Content-Type: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "assetId": 1
+}
+
+### 7. Get All Scans
+GET {{Host}}/api/scan
+Authorization: Bearer {{Token}}
+
+### 8. Get Scan Details (Replace 1 with actual scan ID)
+GET {{Host}}/api/scan/1
+Authorization: Bearer {{Token}}
+
+### 9. Submit Scan Results (Simulate callback from scanner.py)
+# Note: No authentication header required for scanner callback
+POST {{Host}}/api/scan/results
+Content-Type: application/json
+
+{
+  "scanId": 1,
+  "status": "Completed",
+  "findings": [
+    {
+      "title": "Exposed Port: 22 (SSH)",
+      "severity": "Info",
+      "port": 22,
+      "protocol": "TCP",
+      "description": "Secure Shell (SSH) service detected. Standard configuration is exposed.",
+      "remediation": "Enforce key-based authentication, change default port, and restrict access."
+    },
+    {
+      "title": "Exposed Port: 80 (HTTP)",
+      "severity": "Medium",
+      "port": 80,
+      "protocol": "TCP",
+      "description": "Plain HTTP service detected. Web traffic is sent in cleartext, exposing it to potential sniffing and MITM attacks.",
+      "remediation": "Enforce HTTPS redirect (port 443) and install a valid SSL/TLS certificate."
+    }
+  ]
+}
+
+### 10. Get Vulnerabilities of Scan
+GET {{Host}}/api/scan/1/vulnerabilities
+Authorization: Bearer {{Token}}
+
+### 11. Delete Asset
+DELETE {{Host}}/api/asset/1
+Authorization: Bearer {{Token}}

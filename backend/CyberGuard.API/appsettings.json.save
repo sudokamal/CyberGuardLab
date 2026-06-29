@@ -1,0 +1,23 @@
+"ConnectionStrings": {
+  "DefaultConnection": "Host=localhost;Port=5432;Database=cyberguard_db;Username=postgres;Password=StrongPassword123"
+}{
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=cyberguard_db;Username=postgres;Password=Cyber@123"
+  },
+
+  "Jwt": {
+    "Key": "CyberGuardSuperSecretKey123456789",
+    "Issuer": "CyberGuardAPI",
+    "Audience": "CyberGuardClient",
+    "ExpireMinutes": 60
+  },
+
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+
+  "AllowedHosts": "*"
+}

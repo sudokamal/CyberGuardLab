@@ -1,0 +1,6 @@
+Using launch settings from /home/kali/CyberGuardLab/backend/CyberGuard.API/Properties/launchSettings.json...
+Building...
+==========================================================================
+⚠️ WARNING: Port 5023 is already in use by another active service.
+An instance of CyberGuardLab API is likely already running. Exiting gracefully.
+==========================================================================
